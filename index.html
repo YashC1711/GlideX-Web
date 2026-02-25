@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlideX Speed Skating Academy | Professional Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --primary-red: #D32F2F; /* Sober, deep red */
+        --accent-glow: #ff5252;
+        --dark-bg: #0a0a0a;
+        --card-bg: #141414;
+        --text-main: #ffffff;
+        --text-muted: #a0a0a0;
+        --glass: rgba(20, 20, 20, 0.95);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--dark-bg);
+        color: var(--text-main);
+        overflow-x: hidden;
+    }
+
+    /* --- PREMIUM NAVBAR --- */
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.2rem 8%;
+        background: var(--glass);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+    }
+
+    .logo {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        color: #fff;
+        text-transform: uppercase;
+    }
+
+    .logo span {
+        color: var(--primary-red);
+    }
+
+    nav ul {
+        display: flex;
+        list-style: none;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin-left: 35px;
+        position: relative;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: #e0e0e0;
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    nav ul li a:hover {
+        color: var(--accent-glow);
+    }
+
+    /* DROPDOWN MENU */
+    .dropdown .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: var(--card-bg);
+        min-width: 200px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 4px;
+        padding: 10px 0;
+        z-index: 1001;
+    }
+
+    .dropdown:hover .dropdown-menu {
+        display: block;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .dropdown-menu li {
+        margin: 0;
+        display: block;
+    }
+
+    .dropdown-menu a {
+        display: block;
+        padding: 12px 20px;
+        font-size: 0.85rem;
+        border-left: 3px solid transparent;
+    }
+
+    .dropdown-menu a:hover {
+        background: rgba(255,255,255,0.05);
+        border-left: 3px solid var(--primary-red);
+        color: #fff;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+        height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 10%;
+        /* Subtle radial gradient for depth */
+        background: radial-gradient(circle at center, #1a1a1a 0%, #000000 100%);
+        position: relative;
+    }
+
+    /* Decorative faint glow behind text */
+    .hero::before {
+        content: '';
+        position: absolute;
+        width: 60%;
+        height: 60%;
+        background: var(--primary-red);
+        filter: blur(150px);
+        opacity: 0.15;
+        border-radius: 50%;
+        z-index: 0;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+    }
+
+    .hero-content h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 4rem;
+        font-weight: 900;
+        line-height: 1.1;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .hero-content span {
+        color: var(--primary-red);
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+        font-weight: 300;
+        letter-spacing: 1px;
+    }
+    
+    .hero-content p strong {
+        color: #fff;
+        font-weight: 600;
+    }
+
+    /* BUTTONS */
+    .btn {
+        padding: 15px 40px;
+        border: none;
+        border-radius: 4px; /* Slightly sharper edges for premium feel */
+        font-weight: 600;
+        cursor: pointer;
+        margin: 10px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary {
+        background: var(--primary-red);
+        color: #fff;
+        box-shadow: 0 5px 15px rgba(211, 47, 47, 0.4);
+    }
+
+    .btn-primary:hover {
+        background: #b71c1c;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 1px solid rgba(255,255,255,0.3);
+        color: #fff;
+    }
+
+    .btn-outline:hover {
+        border-color: #fff;
+        background: rgba(255,255,255,0.05);
+    }
+
+    /* --- SECTIONS --- */
+    .section-title {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .section-title h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .section-title .line {
+        width: 60px;
+        height: 4px;
+        background: var(--primary-red);
+        margin: 0 auto;
+    }
+
+    section {
+        padding: 100px 8%;
+    }
+
+    /* BATCH CARDS */
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 40px 30px;
+        border-radius: 8px;
+        transition: 0.4s;
+        border: 1px solid rgba(255,255,255,0.05);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::top {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--primary-red);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: 0.4s;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        border-color: rgba(255,255,255,0.1);
+    }
+
+    .card:hover::top {
+        transform: scaleX(1);
+    }
+
+    .card h3 {
+        font-size: 1.5rem;
+        color: #fff;
+        margin-bottom: 10px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .card .batch-time {
+        color: var(--primary-red);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+        display: block;
+        text-transform: uppercase;
+    }
+
+    .card ul {
+        list-style: none;
+    }
+
+    .card ul li {
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+    }
+
+    .card ul li::before {
+        content: '•';
+        color: var(--primary-red);
+        font-size: 1.5rem;
+        margin-right: 10px;
+        line-height: 0;
+    }
+
+    /* --- SCHEDULE TABLE SECTION --- */
+    .schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 30px;
+        background: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .schedule-table th, .schedule-table td {
+        padding: 20px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        vertical-align: top;
+    }
+
+    .schedule-table th {
+        background: #1f1f1f;
+        color: #fff;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    .schedule-table td {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+    }
+
+    .schedule-table tr:hover td {
+        background: rgba(255,255,255,0.02);
+        color: #fff;
+    }
+    
+    .batch-detail {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .batch-detail:last-child {
+        border-bottom: none;
+    }
+    .batch-name {
+        color: var(--primary-red);
+        font-weight: 600;
+        margin-right: 5px;
+    }
+    .batch-time {
+        color: #fff;
+    }
+
+    /* --- ACHIEVEMENTS SECTION --- */
+    .achievements-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-top: 50px;
+    }
+
+    .achievement-box {
+        background: linear-gradient(145deg, #1a1a1a, #141414);
+        padding: 40px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .achievement-box h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+    .achievement-item {
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .achievement-item h4 {
+        color: var(--accent-glow);
+        font-size: 1.1rem;
+        margin-bottom: 5px;
+    }
+
+    /* --- CONTACT SECTION --- */
+    .contact-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+    }
+
+    .contact-info p {
+        color: var(--text-muted);
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+    .contact-info strong {
+        color: #fff;
+        display: block;
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+
+    form input, form textarea {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 20px;
+        background: #1a1a1a;
+        border: 1px solid #333;
+        color: #fff;
+        border-radius: 4px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    form input:focus, form textarea:focus {
+        outline: none;
+        border-color: var(--primary-red);
+    }
+
+    /* FOOTER */
+    footer {
+        background: #000;
+        text-align: center;
+        padding: 40px;
+        color: #666;
+        font-size: 0.85rem;
+        border-top: 1px solid #1a1a1a;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px) {
+        .hero-content h1 { font-size: 2.5rem; }
+        .achievements-grid, .contact-container { grid-template-columns: 1fr; }
+        nav { flex-direction: column; padding: 20px; }
+        nav ul { margin-top: 20px; flex-wrap: wrap; justify-content: center; }
+        nav ul li { margin: 10px 15px; }
+        .dropdown-menu { position: relative; width: 100%; text-align: center; }
+    }
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Glide<span>X</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#batches">Batches</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        
+        <li class="dropdown">
+            <a href="#achievements">Achievements ▾</a>
+            <ul class="dropdown-menu">
+                <li><a href="#coach-achievements">Coach's Corner</a></li>
+                <li><a href="#student-achievements">Student Hall of Fame</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <h1>Forging Champions<br><span>On Wheels</span></h1>
+        <p>Professional Speed Skating Training in Pune & Pimpri-Chinchwad. <br>Join the elite squad under the guidance of <br><strong>Coach Yash Chinawale, Sujith Menon, and Himanshu Shelke.</strong></p>
+
+        <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="location.href='#contact'">Join the Club</button>
+            <button class="btn btn-outline" onclick="location.href='#schedule'">View Schedule</button>
+        </div>
+    </div>
+</section>
+
+<section id="batches">
+    <div class="section-title">
+        <h2>Training Batches</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="cards-grid">
+        <div class="card">
+            <h3>Foundation</h3>
+            <span class="batch-time">Beginner Level</span>
+            <ul>
+                <li>Posture correction & Balance</li>
+                <li>Safe falling & recovery techniques</li>
+                <li>Forward stride mechanics</li>
+                <li>Fun-based agility drills</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Intermediate</h3>
+            <span class="batch-time">Advanced Level</span>
+            <ul>
+                <li>Speed endurance training</li>
+                <li>Crossover mechanics</li>
+                <li>Edge control precision</li>
+                <li>Race start simulations</li>
+            </ul>
+        </div>
+
+        <div class="card" style="border-color: var(--primary-red);">
+            <h3>Elite Squad</h3>
+            <span class="batch-time">Professional Level</span>
+            <ul>
+                <li>High-Intensity Interval Training (HIIT)</li>
+                <li>Track & Road tactical analysis</li>
+                <li>Off-skate strength & conditioning</li>
+                <li>National Championship preparation</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" style="background: #0f0f0f;">
+    <div class="section-title">
+        <h2>Weekly Schedule</h2>
+        <div class="line"></div>
+    </div>
+    
+    <div style="overflow-x:auto;">
+        <table class="schedule-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">Days</th>
+                    <th style="width: 50%;">Batch Details (Time)</th>
+                    <th style="width: 30%;">Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Mon / Wed / Fri</strong></td>
+                    <td>
+                        <div class="batch-detail"><span class="batch-name">Foundation:</span> <span class="batch-time">6:00 PM - 7:00 PM</span></div>
+                        <div class="batch-detail"><span class="batch-name">Intermediate:</span> <span class="batch-time">7:00 PM - 8:00 PM</span></div>
+                        <div class="batch-detail" style="border:none;"><span class="batch-name">Elite:</span> <span class="batch-time">6:00 PM - 8:00 PM</span></div>
+                    </td>
+                    <td>Home Track</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Thursday</strong></td>
+                    <td>
+                        <div class="batch-detail" style="border:none;">
+                            <span class="batch-name">Intermediate & Elite:</span> 
+                            <span class="batch-time">5:00 PM - 6:30 PM</span>
+                            <br><span style="font-size:0.85rem; color:#888;">(Endurance Training)</span>
+                        </div>
+                    </td>
+                    <td>Bhosari Track</td>
+                </tr>
+                
+                <tr>
+                    <td><strong>Sunday</strong></td>
+                    <td>
+                         <div class="batch-detail" style="border:none;">
+                            <span class="batch-name">Intermediate & Elite:</span> 
+                            <span class="batch-time">6:00 AM - 7:00 AM</span>
+                        </div>
+                    </td>
+                    <td>Outdoor / Track</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="achievements">
+    <div class="section-title">
+        <h2>Club Achievements</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="achievements-grid">
+        <div class="achievement-box" id="coach-achievements">
+            <h3>Coach's Profile</h3>
+            
+            <div class="achievement-item">
+                <h4>Yash Chinawale (Head Coach)</h4>
+                <p style="color:#aaa; font-size:0.9rem;">National Level Speed Skater with years of competitive experience. Expert in biomechanics and race strategy.</p>
+            </div>
+            
+            <div class="achievement-item">
+                <h4>Coaching Team</h4>
+                <p style="color:#aaa; font-size:0.9rem;">Supported by <strong>Sujith Menon</strong> and <strong>Himanshu Shelke</strong>, ensuring personalized attention for every skater.</p>
+            </div>
+        </div>
+
+        <div class="achievement-box" id="student-achievements">
+            <h3>Student Hall of Fame</h3>
+            
+            <div class="achievement-item">
+                <h4>District Championship 2025</h4>
+                <p style="color:#aaa; font-size:0.9rem;">Secured 15 Gold, 10 Silver, and 8 Bronze medals across all age categories.</p>
+            </div>
+
+            <div class="achievement-item">
+                <h4>State Selection</h4>
+                <p style="color:#aaa; font-size:0.9rem;">5 Skaters selected to represent Maharashtra in the upcoming Nationals.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" style="background: #0f0f0f;">
+    <div class="section-title">
+        <h2>Get In Touch</h2>
+        <div class="line"></div>
+    </div>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <p><strong>Headquarters:</strong><br>
+            Swami Vivekananda Sports Complex,<br>
+            42, Shivaji Park Main Rd, M Phulenagar,<br>
+            Chinchwad East, Pimpri Colony,<br>
+            Pimpri-Chinchwad, Vitthal Nagar,<br>
+            Maharashtra 411019</p>
+            
+            <p><strong>Phone:</strong><br>+91 70835 56584 </p>
+            <p><strong>Email:</strong><br>contact@glidexacademy.com</p>
+            <p style="margin-top:30px; font-size:0.9rem; opacity:0.7;">
+                Ready to roll? Visit our track during training hours for a free consultation.
+            </p>
+        </div>
+
+        <form>
+            <input type="text" placeholder="Skater Name">
+            <input type="text" placeholder="Parent's Contact Number">
+            <textarea rows="4" placeholder="Message / Inquiry"></textarea>
+            <button type="button" class="btn btn-primary" style="width:100%;">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    © 2026 GlideX Speed Skating Academy | Designed for Excellence
+</footer>
+
+</body>
+</html>
